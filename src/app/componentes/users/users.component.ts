@@ -16,6 +16,8 @@ export class UsersComponent implements OnInit {
 
   // Rol del usuario logado — lo recibe el padre para controlar qué acciones se muestran
   @Input() userRole: string = '';
+  // Usuario logueado: un ADMIN puede editar su propia fila (sólo contraseña)
+  @Input() username: string = '';
 
   // Lista completa de usuarios cargada del backend
   listaUsuarios: Usuarios[] = [];

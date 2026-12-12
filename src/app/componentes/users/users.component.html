@@ -75,9 +75,11 @@
           <div class="col-12 col-md-4">
             <div class="form-floating">
               <select class="form-select" id="floatingSelectUpdate" aria-label="Permiso"
-                      [(ngModel)]="selectedUser.permiso" name="permisoUpdate">
+                      [(ngModel)]="selectedUser.permiso" name="permisoUpdate"
+                      [disabled]="userRole === 'ADMIN' && selectedUser.permiso === 'ADMIN'">
                 <option value="SELLER">{{ 'USUARIOS.ROL_SELLER' | translate }}</option>
-                <option *ngIf="userRole === 'SUPERADMIN'" value="ADMIN">{{ 'USUARIOS.ROL_ADMIN' | translate }}</option>
+                <!-- Un ADMIN editándose a sí mismo debe seguir siendo ADMIN (si no, 403); el select va deshabilitado pero conserva el valor -->
+                <option *ngIf="userRole === 'SUPERADMIN' || (userRole === 'ADMIN' && selectedUser.permiso === 'ADMIN')" value="ADMIN">{{ 'USUARIOS.ROL_ADMIN' | translate }}</option>
                 <option *ngIf="userRole === 'SUPERADMIN'" value="SUPERADMIN">{{ 'USUARIOS.ROL_SUPERADMIN' | translate }}</option>
               </select>
               <label for="floatingSelectUpdate">{{ 'USUARIOS.PERMISO' | translate }}</label>
@@ -147,7 +149,7 @@
                       </svg>
                     </button>
                     <button class="btn btn-sm border-0 p-0"
-                            *ngIf="!(userRole === 'ADMIN' && (usuario.permiso === 'ADMIN' || usuario.permiso === 'SUPERADMIN'))"
+                            *ngIf="usuario.username === username || !(userRole === 'ADMIN' && (usuario.permiso === 'ADMIN' || usuario.permiso === 'SUPERADMIN'))"
                             (click)="setMode('update', usuario)" type="button">
                       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-floppy2-fill text-success" viewBox="0 0 16 16">
                         <path d="M12 2h-2v3h2z"/>
