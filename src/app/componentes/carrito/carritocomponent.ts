@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { CarritoService } from '../../services/carrito.service';
 import { CarritoItem } from '../../models/CarritoItem';
 import { ToastService } from '../../services/toast.service';
-import { VentaDTO } from '../../models/VentaDTO';
 import { VentasUserService } from '../../services/ventas-user.service';
 import { VentaUsuario } from '../../models/VentaUsuario';
-import { ArticuloService } from '../../services/articulo.service';
-import { UpdateDto } from '../../models/UpdateDTO';
 import { PdfGeneratorService } from '../../services/pdf-generator.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,6 +20,9 @@ export class CarritoComponent implements OnInit {
   // Controla si se muestra el formulario de identificación del cliente
   mostrarFormulario = false;
 
+  // true mientras el backend registra el ticket
+  private procesando = false;
+
   // Datos del cliente que se rellenan en el formulario antes de pagar
   tipoDocumento: string = "";
   identificacion: string = "";
@@ -33,7 +34,6 @@ export class CarritoComponent implements OnInit {
     public carritoService: CarritoService,
     private toastService: ToastService,
     private ventasService: VentasUserService,
-    private articuloService: ArticuloService,
     private pdfService: PdfGeneratorService,
     private translate: TranslateService
   ) {}
@@ -119,79 +119,67 @@ export class CarritoComponent implements OnInit {
     return true;
   }
 
-  // Envía la venta al backend y pregunta al usuario si quiere imprimir el ticket
+  // Registra el ticket en el backend (venta y stock van juntos) y ofrece imprimirlo
   registrarVenta() {
-    if (!this.validarItems(this.carrito)) return;
+    // Un doble clic en Pagar no debe vender dos veces
+    if (this.procesando || !this.validarItems(this.carrito)) return;
+    this.procesando = true;
 
-    // Construimos el array de ventas que espera el backend
-    const ventasDTO: VentaDTO[] = this.carrito.map(producto => ({
-      dnicliente:   this.identificacion,
-      nameproducto: producto.articulo.nombre,
-      cantidad:     producto.cantidadCompra,
-      importe:      producto.articulo.precio * producto.cantidadCompra,
-      codigo:       producto.articulo.codigo
-    }));
+    const vendido = this.carrito;
+    const dnicliente = this.identificacion;
 
-    this.ventasService.registrarVentas(ventasDTO).subscribe({
-      next: (ventasRegistradas: VentaUsuario[]) => {
-        Swal.fire({
-          title:             this.translate.instant('CARRITO.MSG.SWAL_TITULO'),
-          text:              this.translate.instant('CARRITO.MSG.SWAL_TEXTO'),
-          icon:              'success',
-          showCancelButton:  true,
-          confirmButtonText: this.translate.instant('CARRITO.MSG.SWAL_SI'),
-          cancelButtonText:  this.translate.instant('CARRITO.MSG.SWAL_NO'),
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor:  '#d33'
-        }).then((resultado) => {
-
-          // Si el usuario confirma, generamos el PDF del ticket
-          if (resultado.isConfirmed) {
-            const datosVenta = {
-              id: ventasRegistradas[0]?.id || 'BATCH',
-              dnicliente: this.identificacion
-            };
-            this.pdfService.imprimirTicket(datosVenta, this.carrito);
-          }
-
-          this.actualizarStockBatch();
-          this.vaciarCarrito();
-
-          this.toastService.showToast(
-            this.translate.instant('CARRITO.MSG.EXITO_TITULO'),
-            this.translate.instant('CARRITO.MSG.PROCESO_OK'),
-            false, 'Success'
-          );
-        });
+    this.ventasService.registrarTicket({
+      dnicliente,
+      lineas: vendido.map(producto => ({
+        codigo:   producto.articulo.codigo,
+        cantidad: producto.cantidadCompra
+      }))
+    }).subscribe({
+      next: (ventas: VentaUsuario[]) => {
+        this.procesando = false;
+        // La venta ya está cerrada en el servidor: se vacía aquí y no tras el diálogo
+        this.vaciarCarrito();
+        this.ofrecerTicket(ventas, vendido, dnicliente);
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
+        this.procesando = false;
+        // 409: otro vendedor se ha llevado esas unidades. No se ha guardado nada
+        const clave = err.status === 409 ? 'CARRITO.MSG.STOCK_CAMBIADO' : 'CARRITO.MSG.ERROR_REGISTRO';
         this.toastService.showToast(
           this.translate.instant('CARRITO.MSG.ERROR_TITULO'),
-          this.translate.instant('CARRITO.MSG.ERROR_REGISTRO'),
+          this.translate.instant(clave),
           true, 'Error'
         );
       }
     });
   }
 
-  // Descuenta del stock de cada artículo la cantidad vendida en esta venta
-  actualizarStockBatch(): void {
-    const actualizaciones: UpdateDto[] = this.carrito
-      .filter(producto => producto.cantidadCompra > 0)
-      .map(producto => ({
-        codigo:          producto.articulo.codigo,
-        cantidadVendida: producto.cantidadCompra
-      }));
-
-    this.articuloService.updateStockBatch(actualizaciones).subscribe({
-      next: () => {},
-      error: (err: any) => {
-        if (err.status === 409) {
-          this.toastService.showToast('Conflicto de stock', 'El stock fue modificado por otro usuario. Por favor recarga e inténtalo de nuevo.', true, 'Error');
-        } else {
-          this.toastService.showToast('Error', 'No se pudo actualizar el stock. Contacta con el administrador.', true, 'Error');
-        }
+  // Pregunta si se quiere imprimir el ticket de una venta ya registrada
+  private ofrecerTicket(ventas: VentaUsuario[], vendido: CarritoItem[], dnicliente: string): void {
+    Swal.fire({
+      title:             this.translate.instant('CARRITO.MSG.SWAL_TITULO'),
+      text:              this.translate.instant('CARRITO.MSG.SWAL_TEXTO'),
+      icon:              'success',
+      showCancelButton:  true,
+      confirmButtonText: this.translate.instant('CARRITO.MSG.SWAL_SI'),
+      cancelButtonText:  this.translate.instant('CARRITO.MSG.SWAL_NO'),
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor:  '#d33'
+    }).then((resultado) => {
+      if (resultado.isConfirmed) {
+        // El servidor devuelve las líneas en el mismo orden, con el importe que ha cobrado
+        const lineas = vendido.map((item, i) => ({
+          ...item,
+          articulo: { ...item.articulo, precio: ventas[i].importe / item.cantidadCompra }
+        }));
+        this.pdfService.imprimirTicket({ id: ventas[0].id, dnicliente }, lineas);
       }
+
+      this.toastService.showToast(
+        this.translate.instant('CARRITO.MSG.EXITO_TITULO'),
+        this.translate.instant('CARRITO.MSG.PROCESO_OK'),
+        false, 'Success'
+      );
     });
   }
 

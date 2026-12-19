@@ -32,11 +32,6 @@ export class ArticuloService {
     return this.articulosSubject.value;
   }
 
-  // Actualiza el stock de varios artículos a la vez (tras una venta)
-  updateStockBatch(actualizaciones: UpdateDto[]): Observable<Articulo> {
-    return this.http.put<Articulo>(`${this.apiUrlBase}/updateStock`, actualizaciones);
-  }
-
   // Actualiza precio y cantidad de un artículo
   updateItem(cambios: UpdateDto): Observable<Articulo> {
     return this.http.put<Articulo>(`${this.apiUrlBase}/updateItem`, cambios);

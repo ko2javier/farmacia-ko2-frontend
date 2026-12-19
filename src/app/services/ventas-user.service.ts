@@ -4,7 +4,7 @@ import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 import { VentaUsuario } from '../models/VentaUsuario';
-import { VentaDTO } from '../models/VentaDTO';
+import { TicketDTO } from '../models/TicketDTO';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -42,9 +42,9 @@ export class VentasUserService {
     return this.ventas$;
   }
 
-  // Envía una lista de ventas al backend para registrarlas de golpe
-  registrarVentas(ventas: VentaDTO[]): Observable<any> {
-    return this.http.post(`${this.ventasUrl}/registrar/list`, ventas, { headers: this.getHeaders() });
+  // Registra la venta y descuenta el stock en una sola petición: o todo, o nada
+  registrarTicket(ticket: TicketDTO): Observable<VentaUsuario[]> {
+    return this.http.post<VentaUsuario[]>(`${this.ventasUrl}/ticket`, ticket, { headers: this.getHeaders() });
   }
 
   // Cancela una venta por su ID y registra quién la canceló

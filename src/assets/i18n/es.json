@@ -92,6 +92,7 @@
       "NO_STOCK": "❌ No hay suficiente stock para {{nombre}}. Solo dispones de {{cantidad}} unidades.",
       "PROCESO_OK": "Proceso finalizado correctamente",
       "ERROR_REGISTRO": "❌ Error al registrar ventas",
+      "STOCK_CAMBIADO": "❌ El stock ha cambiado y no se ha vendido nada. Vacía el carrito y vuelve a buscar el producto.",
       "SWAL_TITULO": "¡Compra Exitosa!",
       "SWAL_TEXTO": "¿Deseas descargar el ticket de compra?",
       "SWAL_SI": "Sí, Imprimir Ticket",

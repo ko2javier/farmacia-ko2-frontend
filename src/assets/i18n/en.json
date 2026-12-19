@@ -92,6 +92,7 @@
       "NO_STOCK": "❌ Not enough stock for {{nombre}}. Only {{cantidad}} units available.",
       "PROCESO_OK": "Process completed successfully",
       "ERROR_REGISTRO": "❌ Error registering sales",
+      "STOCK_CAMBIADO": "❌ Stock has changed and nothing was sold. Empty the cart and search for the product again.",
       "SWAL_TITULO": "Purchase Successful!",
       "SWAL_TEXTO": "Do you want to download the receipt?",
       "SWAL_SI": "Yes, Print Receipt",

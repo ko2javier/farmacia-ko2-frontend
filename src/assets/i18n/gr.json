@@ -92,6 +92,7 @@
       "NO_STOCK": "❌ Nicht genügend Bestand für {{nombre}}. Nur {{cantidad}} Einheiten verfügbar.",
       "PROCESO_OK": "Vorgang erfolgreich abgeschlossen",
       "ERROR_REGISTRO": "❌ Fehler beim Registrieren des Verkaufs",
+      "STOCK_CAMBIADO": "❌ Der Bestand hat sich geändert, es wurde nichts verkauft. Leeren Sie den Warenkorb und suchen Sie das Produkt erneut.",
       "SWAL_TITULO": "Kauf erfolgreich!",
       "SWAL_TEXTO": "Möchten Sie den Beleg herunterladen?",
       "SWAL_SI": "Ja, Beleg drucken",
