@@ -7,6 +7,7 @@
     "ESTADISTICAS": "Estadísticas",
     "USUARIOS": "Gestión Usuarios",
     "CANCELADAS": "Ventas Canceladas",
+    "PEDIDOS": "Pedidos",
     "RESULTADOS": "Resultados de Búsqueda",
     "CATALOGO": "Almacén | Catálogo Nacional",
     "ACTIVITY_LOG": "Activity Log"
@@ -171,6 +172,36 @@
       "CREAR_ERROR": "No se pudo insertar el usuario",
       "ACTUALIZADO_EXITO": "Usuario actualizado",
       "ACTUALIZAR_ERROR": "No se pudo actualizar el usuario"
+    }
+  },
+  "PEDIDOS": {
+    "PRODUCTO": "Producto",
+    "CANTIDAD": "Cantidad",
+    "MOTIVO": "Por qué",
+    "ESTADO": "Estado",
+    "ACCIONES": "Acciones",
+    "TODOS": "Todos los estados",
+    "BTN_ACTUALIZAR": "Actualizar",
+    "BTN_PROPONER": "Calcular qué falta",
+    "BTN_APROBAR": "Aprobar",
+    "BTN_RECHAZAR": "Rechazar",
+    "BTN_RECIBIR": "Ha llegado",
+    "CALCULO": "Quedaban {{stock}}. En 4 semanas: {{vendidas}} vendidas y {{perdidas}} sin poder vender",
+    "SIN_REGISTROS": "No hay pedidos.",
+    "ESTADOS": {
+      "PROPUESTO": "Propuesto",
+      "APROBADO": "Aprobado",
+      "ENVIADO": "Enviado",
+      "RECIBIDO": "Recibido",
+      "RECHAZADO": "Rechazado"
+    },
+    "MSG": {
+      "NUEVOS": "Pedidos nuevos: {{n}}",
+      "NADA": "No hace falta pedir nada nuevo",
+      "APROBAR": "Aprobado: {{nombre}}. Sale hacia el proveedor en unos segundos",
+      "RECHAZAR": "Rechazado: {{nombre}}",
+      "RECIBIR": "{{nombre}}: {{n}} unidades más en el almacén",
+      "ERROR": "No se pudo completar la operación"
     }
   },
   "CANCELADAS": {

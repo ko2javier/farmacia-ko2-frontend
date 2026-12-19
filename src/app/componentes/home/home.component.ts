@@ -53,6 +53,7 @@ export class HomeComponent {
     'estadisticas':      'SIDEBAR.ESTADISTICAS',
     'Gestión Usuarios':  'SIDEBAR.USUARIOS',
     'ventas-canceladas': 'SIDEBAR.CANCELADAS',
+    'pedidos':           'SIDEBAR.PEDIDOS',
     'resultados':        'SIDEBAR.RESULTADOS',
     'catalogo-externo':  'SIDEBAR.CATALOGO',
     'activity-log':      'SIDEBAR.ACTIVITY_LOG',

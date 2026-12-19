@@ -7,6 +7,7 @@
     "ESTADISTICAS": "Statistiken",
     "USUARIOS": "Benutzerverwaltung",
     "CANCELADAS": "Stornierte Verkäufe",
+    "PEDIDOS": "Bestellungen",
     "RESULTADOS": "Suchergebnisse",
     "CATALOGO": "Lager | Nationaler Katalog",
     "ACTIVITY_LOG": "Aktivitätsprotokoll"
@@ -170,6 +171,36 @@
       "CREAR_ERROR": "Konnte Benutzer nicht erstellen",
       "ACTUALIZADO_EXITO": "Benutzer erfolgreich aktualisiert",
       "ACTUALIZAR_ERROR": "Konnte Benutzer nicht aktualisieren"
+    }
+  },
+  "PEDIDOS": {
+    "PRODUCTO": "Produkt",
+    "CANTIDAD": "Menge",
+    "MOTIVO": "Grund",
+    "ESTADO": "Status",
+    "ACCIONES": "Aktionen",
+    "TODOS": "Alle Status",
+    "BTN_ACTUALIZAR": "Aktualisieren",
+    "BTN_PROPONER": "Fehlbestand berechnen",
+    "BTN_APROBAR": "Genehmigen",
+    "BTN_RECHAZAR": "Ablehnen",
+    "BTN_RECIBIR": "Angekommen",
+    "CALCULO": "Bestand: {{stock}}. Letzte 4 Wochen: {{vendidas}} verkauft, {{perdidas}} mangels Bestand nicht verkauft",
+    "SIN_REGISTROS": "Keine Bestellungen.",
+    "ESTADOS": {
+      "PROPUESTO": "Vorgeschlagen",
+      "APROBADO": "Genehmigt",
+      "ENVIADO": "Gesendet",
+      "RECIBIDO": "Erhalten",
+      "RECHAZADO": "Abgelehnt"
+    },
+    "MSG": {
+      "NUEVOS": "Neue Bestellungen: {{n}}",
+      "NADA": "Nichts Neues zu bestellen",
+      "APROBAR": "Genehmigt: {{nombre}}. Geht in wenigen Sekunden an den Lieferanten",
+      "RECHAZAR": "Abgelehnt: {{nombre}}",
+      "RECIBIR": "{{nombre}}: {{n}} Einheiten mehr auf Lager",
+      "ERROR": "Der Vorgang konnte nicht abgeschlossen werden"
     }
   },
   "CANCELADAS": {

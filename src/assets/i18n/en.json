@@ -7,6 +7,7 @@
     "ESTADISTICAS": "Statistics",
     "USUARIOS": "User Management",
     "CANCELADAS": "Canceled Sales",
+    "PEDIDOS": "Orders",
     "RESULTADOS": "Search Results",
     "CATALOGO": "Warehouse | National Catalog",
     "ACTIVITY_LOG": "Activity Log"
@@ -171,6 +172,36 @@
       "CREAR_ERROR": "Could not create user",
       "ACTUALIZADO_EXITO": "User updated successfully",
       "ACTUALIZAR_ERROR": "Could not update user"
+    }
+  },
+  "PEDIDOS": {
+    "PRODUCTO": "Product",
+    "CANTIDAD": "Quantity",
+    "MOTIVO": "Why",
+    "ESTADO": "Status",
+    "ACCIONES": "Actions",
+    "TODOS": "All statuses",
+    "BTN_ACTUALIZAR": "Refresh",
+    "BTN_PROPONER": "Check what is missing",
+    "BTN_APROBAR": "Approve",
+    "BTN_RECHAZAR": "Reject",
+    "BTN_RECIBIR": "Delivered",
+    "CALCULO": "{{stock}} left. Last 4 weeks: {{vendidas}} sold, {{perdidas}} missed for lack of stock",
+    "SIN_REGISTROS": "No orders.",
+    "ESTADOS": {
+      "PROPUESTO": "Proposed",
+      "APROBADO": "Approved",
+      "ENVIADO": "Sent",
+      "RECIBIDO": "Received",
+      "RECHAZADO": "Rejected"
+    },
+    "MSG": {
+      "NUEVOS": "New orders: {{n}}",
+      "NADA": "Nothing new to order",
+      "APROBAR": "Approved: {{nombre}}. It goes to the supplier in a few seconds",
+      "RECHAZAR": "Rejected: {{nombre}}",
+      "RECIBIR": "{{nombre}}: {{n}} more units in stock",
+      "ERROR": "The operation could not be completed"
     }
   },
   "CANCELADAS": {

@@ -80,12 +80,15 @@ export class ActivityLogComponent implements OnInit {
       case 'LOGIN_SUCCESS':
       case 'INSERT_PRODUCT':
       case 'INSERT_USER':
+      case 'APPROVE_ORDER':
+      case 'RECEIVE_ORDER':
         return 'bg-success';
       case 'LOGIN_FAILED':
       case 'DELETE_PRODUCT':
       case 'DELETE_USER':
         return 'bg-danger';
       case 'CANCEL_SALE':
+      case 'REJECT_ORDER':
         return 'bg-warning text-dark';
       case 'FORBIDDEN_ACTION':
         return 'bg-dark';

@@ -1,0 +1,79 @@
+<div class="contenedor-seccion container mb-5">
+
+  <div class="d-flex flex-column flex-md-row gap-2 mb-3">
+    <select class="form-select" [(ngModel)]="filtro" (ngModelChange)="pagina = 1"
+            [attr.aria-label]="'PEDIDOS.ESTADO' | translate">
+      <option value="">{{ 'PEDIDOS.TODOS' | translate }}</option>
+      <option *ngFor="let estado of estados" [value]="estado">
+        {{ 'PEDIDOS.ESTADOS.' + estado.toUpperCase() | translate }}
+      </option>
+    </select>
+    <button class="btn btn-outline-secondary text-nowrap" type="button" (click)="cargar()" [disabled]="ocupado">
+      {{ 'PEDIDOS.BTN_ACTUALIZAR' | translate }}
+    </button>
+    <button class="btn btn-primary text-nowrap" type="button" (click)="proponer()" [disabled]="ocupado">
+      {{ 'PEDIDOS.BTN_PROPONER' | translate }}
+    </button>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-light table-striped table-hover mb-0 align-middle">
+      <thead class="text-center table-dark">
+        <tr>
+          <th>{{ 'PEDIDOS.PRODUCTO' | translate }}</th>
+          <th>{{ 'PEDIDOS.CANTIDAD' | translate }}</th>
+          <th class="d-none d-lg-table-cell">{{ 'PEDIDOS.MOTIVO' | translate }}</th>
+          <th>{{ 'PEDIDOS.ESTADO' | translate }}</th>
+          <th>{{ 'PEDIDOS.ACCIONES' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody class="text-center table-group-divider">
+        <tr *ngFor="let pedido of visibles">
+          <td>
+            <div class="fw-bold">{{ pedido.nombre }}</div>
+            <div class="text-muted small">{{ pedido.creado_en | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div class="text-muted small d-lg-none">{{ 'PEDIDOS.CALCULO' | translate:pedido }}</div>
+          </td>
+          <td class="fw-bold">{{ pedido.cantidad }}</td>
+          <td class="d-none d-lg-table-cell small">{{ 'PEDIDOS.CALCULO' | translate:pedido }}</td>
+          <td>
+            <span class="badge" [ngClass]="colores[pedido.estado]">
+              {{ 'PEDIDOS.ESTADOS.' + pedido.estado.toUpperCase() | translate }}
+            </span>
+            <div *ngIf="pedido.decidido_por" class="text-muted small">{{ pedido.decidido_por }}</div>
+          </td>
+          <td>
+            <div class="d-flex flex-column flex-lg-row justify-content-center gap-2">
+              <ng-container *ngIf="pedido.estado === 'propuesto'">
+                <button class="btn btn-success btn-sm" type="button" [disabled]="ocupado" (click)="cambiar(pedido, 'aprobar')">
+                  {{ 'PEDIDOS.BTN_APROBAR' | translate }}
+                </button>
+                <button class="btn btn-outline-danger btn-sm" type="button" [disabled]="ocupado" (click)="cambiar(pedido, 'rechazar')">
+                  {{ 'PEDIDOS.BTN_RECHAZAR' | translate }}
+                </button>
+              </ng-container>
+              <button *ngIf="pedido.estado === 'enviado'" class="btn btn-primary btn-sm" type="button"
+                      [disabled]="ocupado" (click)="cambiar(pedido, 'recibir')">
+                {{ 'PEDIDOS.BTN_RECIBIR' | translate }}
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="visibles.length === 0">
+          <td colspan="5" class="py-4 text-muted">{{ 'PEDIDOS.SIN_REGISTROS' | translate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-center align-items-center gap-2 mt-3" *ngIf="totalPaginas > 1">
+    <button class="btn btn-outline-primary btn-sm" type="button" (click)="pagina = pagina - 1" [disabled]="pagina === 1">
+      ⬅ {{ 'CANCELADAS.ANTERIOR' | translate }}
+    </button>
+    <span class="fw-bold text-dark bg-light px-2 py-2 rounded border text-nowrap small">{{ pagina }} / {{ totalPaginas }}</span>
+    <button class="btn btn-outline-primary btn-sm" type="button" (click)="pagina = pagina + 1" [disabled]="pagina === totalPaginas">
+      {{ 'CANCELADAS.SIGUIENTE' | translate }} ➡
+    </button>
+  </div>
+
+</div>
