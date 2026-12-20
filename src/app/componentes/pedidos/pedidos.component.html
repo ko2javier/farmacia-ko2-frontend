@@ -32,14 +32,16 @@
     </button>
   </div>
 
-  <div class="table-responsive shadow-sm rounded">
+  <div class="table-responsive pedidos shadow-sm rounded">
     <table class="table table-light table-striped table-hover mb-0 align-middle">
       <thead class="text-center table-dark">
         <tr>
-          <th>
-            <input type="checkbox" [checked]="todosMarcados" [disabled]="ocupado || marcables.length === 0"
-                   (change)="marcarTodos()" [attr.aria-label]="'PEDIDOS.MARCAR_TODOS' | translate"
-                   [title]="'PEDIDOS.MARCAR_TODOS' | translate">
+          <th *ngIf="marcables.length" class="marca">
+            <label [title]="'PEDIDOS.MARCAR_TODOS' | translate">
+              <input type="checkbox" [checked]="todosMarcados" [disabled]="ocupado" (change)="marcarTodos()"
+                     [attr.aria-label]="'PEDIDOS.MARCAR_TODOS' | translate">
+              <span class="d-lg-none ms-2">{{ 'PEDIDOS.MARCAR_TODOS' | translate }}</span>
+            </label>
           </th>
           <th>{{ 'PEDIDOS.PRODUCTO' | translate }}</th>
           <th>{{ 'PEDIDOS.CANTIDAD' | translate }}</th>
@@ -50,25 +52,27 @@
       </thead>
       <tbody class="text-center table-group-divider">
         <tr *ngFor="let pedido of visibles">
-          <td>
+          <td *ngIf="marcables.length" class="marca" [class.vacia]="!esMarcable(pedido)">
             <input *ngIf="esMarcable(pedido)" type="checkbox" [checked]="seleccion.has(pedido.id)"
                    [disabled]="ocupado" (change)="marcar(pedido)" [attr.aria-label]="pedido.nombre">
           </td>
-          <td>
-            <div class="fw-bold">{{ pedido.nombre }}</div>
+          <td class="producto">
+            <!-- En las tarjetas se corta a dos líneas; al tocarlo se ve entero -->
+            <div class="fw-bold nombre" [class.entero]="nombreEntero === pedido.id"
+                 (click)="nombreEntero = nombreEntero === pedido.id ? null : pedido.id">{{ pedido.nombre }}</div>
             <div class="text-muted small">{{ pedido.creado_en | date:'dd/MM/yyyy HH:mm' }}</div>
             <div class="text-muted small d-lg-none">{{ 'PEDIDOS.CALCULO' | translate:pedido }}</div>
           </td>
-          <td class="fw-bold">{{ pedido.cantidad }}</td>
+          <td class="cantidad fw-bold">{{ pedido.cantidad }}</td>
           <td class="d-none d-lg-table-cell small">{{ 'PEDIDOS.CALCULO' | translate:pedido }}</td>
-          <td>
+          <td class="estado">
             <span class="badge" [ngClass]="colores[pedido.estado]">
               {{ 'PEDIDOS.ESTADOS.' + pedido.estado.toUpperCase() | translate }}
             </span>
             <div *ngIf="pedido.decidido_por" class="text-muted small">{{ pedido.decidido_por }}</div>
           </td>
-          <td>
-            <div class="d-flex flex-column flex-lg-row justify-content-center gap-2">
+          <td class="acciones" [class.vacia]="pedido.estado !== 'propuesto' && pedido.estado !== 'enviado'">
+            <div class="d-flex flex-column flex-xl-row justify-content-center gap-2">
               <ng-container *ngIf="pedido.estado === 'propuesto'">
                 <button class="btn btn-success btn-sm" type="button" [disabled]="ocupado" (click)="cambiar(pedido, 'aprobar')">
                   {{ 'PEDIDOS.BTN_APROBAR' | translate }}
@@ -85,7 +89,7 @@
           </td>
         </tr>
         <tr *ngIf="visibles.length === 0">
-          <td colspan="6" class="py-4 text-muted">{{ 'PEDIDOS.SIN_REGISTROS' | translate }}</td>
+          <td colspan="6" class="sin-pedidos py-4 text-muted">{{ 'PEDIDOS.SIN_REGISTROS' | translate }}</td>
         </tr>
       </tbody>
     </table>

@@ -1,0 +1,108 @@
+/* Un nombre larguísimo sin espacios no puede ensanchar la tabla */
+.nombre {
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+/* En el móvil y en la tablet en vertical cada fila se pinta como una tarjeta. El HTML es el mismo */
+@media (max-width: 991.98px) {
+  .pedidos {
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none !important;
+    overflow: visible;
+  }
+
+  .pedidos table,
+  .pedidos thead,
+  .pedidos tbody {
+    display: block;
+    border: 0;
+  }
+
+  /* De la cabecera sólo queda «Marcar todos» */
+  .pedidos thead tr {
+    display: block;
+    border: 0;
+  }
+
+  .pedidos thead th:not(.marca) {
+    display: none;
+  }
+
+  .pedidos thead th.marca {
+    display: block;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    text-align: left;
+  }
+
+  .pedidos tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "marca    producto cantidad"
+      "estado   estado   estado"
+      "acciones acciones acciones";
+    gap: 10px 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--color-table-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .pedidos tbody td {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+  }
+
+  .pedidos .marca { grid-area: marca; }
+
+  .pedidos .producto {
+    grid-area: producto;
+    min-width: 0;
+  }
+
+  .pedidos .cantidad {
+    grid-area: cantidad;
+    font-size: 1.2rem;
+  }
+
+  .pedidos .cantidad::before {
+    content: "× ";
+    font-weight: 400;
+  }
+
+  .pedidos .estado {
+    grid-area: estado;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pedidos .acciones { grid-area: acciones; }
+
+  .pedidos .sin-pedidos {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .pedidos .vacia { display: none; }
+
+  .nombre {
+    min-width: 0;
+  }
+
+  .nombre:not(.entero) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}

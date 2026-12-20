@@ -20,7 +20,8 @@ const MAX_ESPERAS = 10;
 @Component({
   selector: 'app-pedidos',
   standalone: false,
-  templateUrl: './pedidos.component.html'
+  templateUrl: './pedidos.component.html',
+  styleUrl: './pedidos.component.css'
 })
 export class PedidosComponent implements OnInit, OnDestroy {
 
@@ -44,6 +45,9 @@ export class PedidosComponent implements OnInit, OnDestroy {
 
   // IDs marcados con el checkbox, de cualquier página del filtro actual
   readonly seleccion = new Set<number>();
+
+  // Pedido cuyo nombre se enseña completo en el móvil
+  nombreEntero: number | null = null;
 
   private espera?: ReturnType<typeof setTimeout>;
   private esperas = 0;
