@@ -185,7 +185,20 @@
     "BTN_PROPONER": "Check what is missing",
     "BTN_APROBAR": "Approve",
     "BTN_RECHAZAR": "Reject",
-    "BTN_RECIBIR": "Delivered",
+    "BTN_RECIBIR": "Mark as received",
+    "MARCADOS": "Selected: {{n}}",
+    "MARCAR_TODOS": "Select all",
+    "LOTE": {
+      "APROBAR": "Approve {{n}} orders?",
+      "APROBAR_TEXTO": "They will be sent to the supplier. Stock does not change yet.",
+      "RECHAZAR": "Reject {{n}} orders?",
+      "RECHAZAR_TEXTO": "They will not be ordered from the supplier.",
+      "RECIBIR": "Have {{n}} orders arrived?",
+      "RECIBIR_TEXTO": "Their units will be added to the warehouse.",
+      "CANCELAR": "Go back",
+      "HECHO": "Orders updated: {{bien}}",
+      "CON_FALLOS": "Updated: {{bien}}. Not changed due to an error: {{mal}}"
+    },
     "CALCULO": "{{stock}} left. Last 4 weeks: {{vendidas}} sold, {{perdidas}} missed for lack of stock",
     "SIN_REGISTROS": "No orders.",
     "ESTADOS": {
@@ -272,9 +285,36 @@
     "MSG_VACIO": "Use the search bar to find official medicines."
   },
   "COMMON": {
-    "CLOSE": "Close"
+    "CLOSE": "Close",
+    "HELP": "Help"
   },
   "HELP": {
+    "ORDERS": {
+      "TITLE": "Help — Orders",
+      "PASO_PROPONER": "Check",
+      "QUIEN_PROPONER": "You",
+      "STOCK_PROPONER": "No change",
+      "PASO_APROBAR": "Approve",
+      "QUIEN_APROBAR": "You",
+      "STOCK_APROBAR": "No change",
+      "PASO_ENVIAR": "Sent",
+      "QUIEN_ENVIAR": "Automatic",
+      "STOCK_ENVIAR": "No change",
+      "PASO_RECIBIR": "Received",
+      "QUIEN_RECIBIR": "You",
+      "STOCK_RECIBIR": "Goes up",
+      "PROPONER_TITLE": "1. Check what is missing",
+      "PROPONER_DESC": "Proposes an order for each product that is running low. It is only a proposal: nothing is ordered yet.",
+      "APROBAR_TITLE": "2. Approve or reject",
+      "APROBAR_DESC": "Approve sends it to the supplier. Reject discards it.",
+      "ENVIAR_TITLE": "3. Sent",
+      "ENVIAR_DESC": "The order goes out on its own in a few seconds and becomes \"Sent\": the supplier has it and the box is on its way.",
+      "RECIBIR_TITLE": "4. Mark as received",
+      "RECIBIR_DESC": "Click it when the box is in front of you. Only then are the units added to the warehouse, and the order becomes \"Received\".",
+      "LOTE_TITLE": "Several at once",
+      "LOTE_DESC": "Tick the ones you want, or all of them with the checkbox in the header (other pages included), and use the buttons that appear above the table.",
+      "NOTE": "Stock only changes in the last step"
+    },
     "WAREHOUSE": {
       "TITLE": "Help — Warehouse",
       "SEARCH_TITLE": "Search",

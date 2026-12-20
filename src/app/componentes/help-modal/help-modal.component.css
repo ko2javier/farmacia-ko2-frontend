@@ -42,3 +42,72 @@
   font-style: italic;
   margin-top: 4px;
 }
+
+/* Diagrama de los pedidos: en fila con flechas, y en vertical en el movil */
+.flujo {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.flujo-paso {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 12px 8px;
+  border: 1px solid var(--color-table-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+}
+
+.flujo-paso:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -23px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.flujo-final {
+  border: 2px solid #198754;
+}
+
+.flujo-numero {
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 50%;
+  background-color: #F5C518;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.flujo-stock {
+  margin-top: auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+  .flujo {
+    flex-direction: column;
+  }
+
+  .flujo-paso:not(:last-child)::after {
+    content: "↓";
+    right: 50%;
+    top: auto;
+    bottom: -27px;
+    transform: translateX(50%);
+  }
+}

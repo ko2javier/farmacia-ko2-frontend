@@ -36,7 +36,8 @@ export class HomeComponent {
     'almacen':          'warehouse',
     'Historial Ventas': 'sales_history',
     'panel ventas':     'sales_panel',
-    'carrito':          'cart'
+    'carrito':          'cart',
+    'pedidos':          'orders'
   };
 
   // Devuelve la clave de ayuda de la sección actual (null si no tiene ayuda)

@@ -7,7 +7,7 @@
       <h3 class="fw-bold text-white m-0 text-start ps-2 pt-2">KO2 Pharma</h3>
     </div>
 
-    <nav class="nav flex-column sidebar-menu px-3 gap-1 custom-scrollbar">
+    <nav class="nav flex-column flex-nowrap sidebar-menu px-3 gap-1 custom-scrollbar">
 
       <button (click)="cambiarSeccion('almacen'); cerrarMenu()" class="nav-btn"
               [class.active]="currentSection === 'almacen' || currentSection === 'catalogo-externo'">
@@ -55,7 +55,7 @@
       </button>
 
       <ng-container *ngIf="userRole!='SELLER'">
-        <div class="divider my-2"></div>
+        <div class="divider flex-shrink-0 my-2"></div>
 
         <button (click)="cambiarSeccion('Gestión Usuarios'); cerrarMenu()" class="nav-btn" [class.active]="currentSection === 'Gestión Usuarios'">
           <div class="icon-wrapper">
@@ -146,7 +146,8 @@
         <button *ngIf="currentHelpSection"
                 class="btn btn-warning btn-sm help-trigger ms-2 fw-bold"
                 (click)="showHelp = true"
-                title="Ayuda">
+                [title]="'COMMON.HELP' | translate"
+                [attr.aria-label]="'COMMON.HELP' | translate">
           ?
         </button>
       </div>

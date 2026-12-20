@@ -184,7 +184,20 @@
     "BTN_PROPONER": "Fehlbestand berechnen",
     "BTN_APROBAR": "Genehmigen",
     "BTN_RECHAZAR": "Ablehnen",
-    "BTN_RECIBIR": "Angekommen",
+    "BTN_RECIBIR": "Als erhalten markieren",
+    "MARCADOS": "Ausgewählt: {{n}}",
+    "MARCAR_TODOS": "Alle auswählen",
+    "LOTE": {
+      "APROBAR": "{{n}} Bestellungen genehmigen?",
+      "APROBAR_TEXTO": "Sie werden an den Lieferanten gesendet. Der Bestand ändert sich noch nicht.",
+      "RECHAZAR": "{{n}} Bestellungen ablehnen?",
+      "RECHAZAR_TEXTO": "Sie werden nicht beim Lieferanten bestellt.",
+      "RECIBIR": "Sind {{n}} Bestellungen angekommen?",
+      "RECIBIR_TEXTO": "Ihre Einheiten werden dem Lager hinzugefügt.",
+      "CANCELAR": "Zurück",
+      "HECHO": "Aktualisierte Bestellungen: {{bien}}",
+      "CON_FALLOS": "Aktualisiert: {{bien}}. Wegen eines Fehlers unverändert: {{mal}}"
+    },
     "CALCULO": "Bestand: {{stock}}. Letzte 4 Wochen: {{vendidas}} verkauft, {{perdidas}} mangels Bestand nicht verkauft",
     "SIN_REGISTROS": "Keine Bestellungen.",
     "ESTADOS": {
@@ -269,9 +282,36 @@
     "MSG_VACIO": "Verwenden Sie die Suche, um offizielle Medikamente zu finden."
   },
   "COMMON": {
-    "CLOSE": "Schließen"
+    "CLOSE": "Schließen",
+    "HELP": "Hilfe"
   },
   "HELP": {
+    "ORDERS": {
+      "TITLE": "Hilfe — Bestellungen",
+      "PASO_PROPONER": "Berechnen",
+      "QUIEN_PROPONER": "Sie",
+      "STOCK_PROPONER": "Unverändert",
+      "PASO_APROBAR": "Genehmigen",
+      "QUIEN_APROBAR": "Sie",
+      "STOCK_APROBAR": "Unverändert",
+      "PASO_ENVIAR": "Gesendet",
+      "QUIEN_ENVIAR": "Automatisch",
+      "STOCK_ENVIAR": "Unverändert",
+      "PASO_RECIBIR": "Erhalten",
+      "QUIEN_RECIBIR": "Sie",
+      "STOCK_RECIBIR": "Steigt",
+      "PROPONER_TITLE": "1. Fehlbestand berechnen",
+      "PROPONER_DESC": "Schlägt für jedes Produkt mit geringem Bestand eine Bestellung vor. Es ist nur ein Vorschlag: Noch wird nichts bestellt.",
+      "APROBAR_TITLE": "2. Genehmigen oder ablehnen",
+      "APROBAR_DESC": "Genehmigen sendet sie an den Lieferanten. Ablehnen verwirft sie.",
+      "ENVIAR_TITLE": "3. Gesendet",
+      "ENVIAR_DESC": "Die Bestellung geht in wenigen Sekunden automatisch hinaus und wird zu „Gesendet“: Der Lieferant hat sie und das Paket ist unterwegs.",
+      "RECIBIR_TITLE": "4. Als erhalten markieren",
+      "RECIBIR_DESC": "Klicken Sie darauf, wenn das Paket vor Ihnen steht. Erst dann werden die Einheiten dem Lager hinzugefügt und die Bestellung wird zu „Erhalten“.",
+      "LOTE_TITLE": "Mehrere auf einmal",
+      "LOTE_DESC": "Markieren Sie die gewünschten oder mit dem Kästchen in der Kopfzeile alle (auch auf den anderen Seiten) und verwenden Sie die Schaltflächen über der Tabelle.",
+      "NOTE": "Der Bestand ändert sich erst im letzten Schritt"
+    },
     "WAREHOUSE": {
       "TITLE": "Hilfe — Lager",
       "SEARCH_TITLE": "Suchen",

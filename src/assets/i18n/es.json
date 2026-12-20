@@ -186,6 +186,19 @@
     "BTN_APROBAR": "Aprobar",
     "BTN_RECHAZAR": "Rechazar",
     "BTN_RECIBIR": "Ha llegado",
+    "MARCADOS": "Marcados: {{n}}",
+    "MARCAR_TODOS": "Marcar todos",
+    "LOTE": {
+      "APROBAR": "¿Aprobar {{n}} pedidos?",
+      "APROBAR_TEXTO": "Se mandarán al proveedor. El stock no cambia todavía.",
+      "RECHAZAR": "¿Rechazar {{n}} pedidos?",
+      "RECHAZAR_TEXTO": "No se pedirán al proveedor.",
+      "RECIBIR": "¿Han llegado {{n}} pedidos?",
+      "RECIBIR_TEXTO": "Sus unidades se sumarán al almacén.",
+      "CANCELAR": "Volver",
+      "HECHO": "Pedidos actualizados: {{bien}}",
+      "CON_FALLOS": "Actualizados: {{bien}}. Sin cambiar por un error: {{mal}}"
+    },
     "CALCULO": "Quedaban {{stock}}. En 4 semanas: {{vendidas}} vendidas y {{perdidas}} sin poder vender",
     "SIN_REGISTROS": "No hay pedidos.",
     "ESTADOS": {
@@ -271,9 +284,36 @@
     "MSG_VACIO": "Usa el buscador para encontrar medicamentos oficiales."
   },
   "COMMON": {
-    "CLOSE": "Cerrar"
+    "CLOSE": "Cerrar",
+    "HELP": "Ayuda"
   },
   "HELP": {
+    "ORDERS": {
+      "TITLE": "Ayuda — Pedidos",
+      "PASO_PROPONER": "Calcular",
+      "QUIEN_PROPONER": "Tú",
+      "STOCK_PROPONER": "No cambia",
+      "PASO_APROBAR": "Aprobar",
+      "QUIEN_APROBAR": "Tú",
+      "STOCK_APROBAR": "No cambia",
+      "PASO_ENVIAR": "Enviado",
+      "QUIEN_ENVIAR": "Automático",
+      "STOCK_ENVIAR": "No cambia",
+      "PASO_RECIBIR": "Ha llegado",
+      "QUIEN_RECIBIR": "Tú",
+      "STOCK_RECIBIR": "Sube",
+      "PROPONER_TITLE": "1. Calcular qué falta",
+      "PROPONER_DESC": "Propone un pedido por cada producto con poco stock. Es solo una propuesta: todavía no se pide nada.",
+      "APROBAR_TITLE": "2. Aprobar o rechazar",
+      "APROBAR_DESC": "Aprobar lo manda al proveedor. Rechazar lo descarta.",
+      "ENVIAR_TITLE": "3. Enviado",
+      "ENVIAR_DESC": "El pedido sale solo en unos segundos y pasa a «Enviado»: el proveedor ya lo tiene y la caja está de camino.",
+      "RECIBIR_TITLE": "4. Ha llegado",
+      "RECIBIR_DESC": "Púlsalo cuando tengas la caja delante. Solo entonces se suman las unidades al almacén y el pedido queda «Recibido».",
+      "LOTE_TITLE": "Varios a la vez",
+      "LOTE_DESC": "Marca los que quieras, o todos con la casilla de la cabecera (incluye las demás páginas), y usa los botones que aparecen encima de la tabla.",
+      "NOTE": "El stock solo cambia en el último paso"
+    },
     "WAREHOUSE": {
       "TITLE": "Ayuda — Almacén",
       "SEARCH_TITLE": "Buscar",

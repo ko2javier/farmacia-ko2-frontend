@@ -189,6 +189,74 @@
           </p>
         </div>
 
+        <!-- ORDERS -->
+        <div *ngIf="section === 'orders'">
+          <ol class="flujo">
+            <li class="flujo-paso">
+              <span class="flujo-numero">1</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.PASO_PROPONER' | translate }}</span>
+              <span class="help-card-desc">👤 {{ 'HELP.ORDERS.QUIEN_PROPONER' | translate }}</span>
+              <span class="flujo-stock">📦 {{ 'HELP.ORDERS.STOCK_PROPONER' | translate }}</span>
+            </li>
+            <li class="flujo-paso">
+              <span class="flujo-numero">2</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.PASO_APROBAR' | translate }}</span>
+              <span class="help-card-desc">👤 {{ 'HELP.ORDERS.QUIEN_APROBAR' | translate }}</span>
+              <span class="flujo-stock">📦 {{ 'HELP.ORDERS.STOCK_APROBAR' | translate }}</span>
+            </li>
+            <li class="flujo-paso">
+              <span class="flujo-numero">3</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.PASO_ENVIAR' | translate }}</span>
+              <span class="help-card-desc">⚙️ {{ 'HELP.ORDERS.QUIEN_ENVIAR' | translate }}</span>
+              <span class="flujo-stock">📦 {{ 'HELP.ORDERS.STOCK_ENVIAR' | translate }}</span>
+            </li>
+            <li class="flujo-paso flujo-final">
+              <span class="flujo-numero">4</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.PASO_RECIBIR' | translate }}</span>
+              <span class="help-card-desc">👤 {{ 'HELP.ORDERS.QUIEN_RECIBIR' | translate }}</span>
+              <span class="flujo-stock">📦 {{ 'HELP.ORDERS.STOCK_RECIBIR' | translate }}</span>
+            </li>
+          </ol>
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon">🧮</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.PROPONER_TITLE' | translate }}</span>
+            </div>
+            <p class="help-card-desc">{{ 'HELP.ORDERS.PROPONER_DESC' | translate }}</p>
+          </div>
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon">✅</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.APROBAR_TITLE' | translate }}</span>
+            </div>
+            <p class="help-card-desc">{{ 'HELP.ORDERS.APROBAR_DESC' | translate }}</p>
+          </div>
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon">🚚</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.ENVIAR_TITLE' | translate }}</span>
+            </div>
+            <p class="help-card-desc">{{ 'HELP.ORDERS.ENVIAR_DESC' | translate }}</p>
+          </div>
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon">📦</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.RECIBIR_TITLE' | translate }}</span>
+            </div>
+            <p class="help-card-desc">{{ 'HELP.ORDERS.RECIBIR_DESC' | translate }}</p>
+          </div>
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon">☑️</span>
+              <span class="help-card-title">{{ 'HELP.ORDERS.LOTE_TITLE' | translate }}</span>
+            </div>
+            <p class="help-card-desc">{{ 'HELP.ORDERS.LOTE_DESC' | translate }}</p>
+          </div>
+          <p class="help-note">
+            <i class="bi bi-exclamation-circle me-1"></i>{{ 'HELP.ORDERS.NOTE' | translate }}
+          </p>
+        </div>
+
       </div>
 
       <div class="modal-footer">

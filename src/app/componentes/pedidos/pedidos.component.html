@@ -1,7 +1,7 @@
 <div class="contenedor-seccion container mb-5">
 
   <div class="d-flex flex-column flex-md-row gap-2 mb-3">
-    <select class="form-select" [(ngModel)]="filtro" (ngModelChange)="pagina = 1"
+    <select class="form-select" [(ngModel)]="filtro" (ngModelChange)="filtrar()"
             [attr.aria-label]="'PEDIDOS.ESTADO' | translate">
       <option value="">{{ 'PEDIDOS.TODOS' | translate }}</option>
       <option *ngFor="let estado of estados" [value]="estado">
@@ -16,10 +16,31 @@
     </button>
   </div>
 
+  <div *ngIf="seleccion.size > 0" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <span class="fw-bold">{{ 'PEDIDOS.MARCADOS' | translate:{ n: seleccion.size } }}</span>
+    <ng-container *ngIf="marcados('aprobar').length as n">
+      <button class="btn btn-success btn-sm" type="button" [disabled]="ocupado" (click)="cambiarMarcados('aprobar')">
+        {{ 'PEDIDOS.BTN_APROBAR' | translate }} ({{ n }})
+      </button>
+      <button class="btn btn-danger btn-sm" type="button" [disabled]="ocupado" (click)="cambiarMarcados('rechazar')">
+        {{ 'PEDIDOS.BTN_RECHAZAR' | translate }} ({{ n }})
+      </button>
+    </ng-container>
+    <button *ngIf="marcados('recibir').length as n" class="btn btn-primary btn-sm" type="button"
+            [disabled]="ocupado" (click)="cambiarMarcados('recibir')">
+      {{ 'PEDIDOS.BTN_RECIBIR' | translate }} ({{ n }})
+    </button>
+  </div>
+
   <div class="table-responsive shadow-sm rounded">
     <table class="table table-light table-striped table-hover mb-0 align-middle">
       <thead class="text-center table-dark">
         <tr>
+          <th>
+            <input type="checkbox" [checked]="todosMarcados" [disabled]="ocupado || marcables.length === 0"
+                   (change)="marcarTodos()" [attr.aria-label]="'PEDIDOS.MARCAR_TODOS' | translate"
+                   [title]="'PEDIDOS.MARCAR_TODOS' | translate">
+          </th>
           <th>{{ 'PEDIDOS.PRODUCTO' | translate }}</th>
           <th>{{ 'PEDIDOS.CANTIDAD' | translate }}</th>
           <th class="d-none d-lg-table-cell">{{ 'PEDIDOS.MOTIVO' | translate }}</th>
@@ -29,6 +50,10 @@
       </thead>
       <tbody class="text-center table-group-divider">
         <tr *ngFor="let pedido of visibles">
+          <td>
+            <input *ngIf="esMarcable(pedido)" type="checkbox" [checked]="seleccion.has(pedido.id)"
+                   [disabled]="ocupado" (change)="marcar(pedido)" [attr.aria-label]="pedido.nombre">
+          </td>
           <td>
             <div class="fw-bold">{{ pedido.nombre }}</div>
             <div class="text-muted small">{{ pedido.creado_en | date:'dd/MM/yyyy HH:mm' }}</div>
@@ -60,7 +85,7 @@
           </td>
         </tr>
         <tr *ngIf="visibles.length === 0">
-          <td colspan="5" class="py-4 text-muted">{{ 'PEDIDOS.SIN_REGISTROS' | translate }}</td>
+          <td colspan="6" class="py-4 text-muted">{{ 'PEDIDOS.SIN_REGISTROS' | translate }}</td>
         </tr>
       </tbody>
     </table>
